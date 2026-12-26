@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Create+ 6.0.0 Beta 2</title>
+<style>
+  body { font-family: sans-serif; text-align: center; padding: 3em 1em; background: #1e1f22; color: #eee; }
+  a { color: #7ab8ff; }
+</style>
+<body>
+<h1>Create+ 6.0.0 Beta 2</h1>
+<p id="status" aria-live="polite">Opening Prism Launcher...</p>
+<div id="fallback" hidden>
+  <p><a href="https://cdn.modrinth.com/data/t1tOiUHZ/versions/THrGgfqd/Create%2B%206.0.0%20Beta%202.mrpack">Download the modpack</a></p>
+  <p>Then in Prism: Add Instance &rarr; Import.</p>
+</div>
+<script>
+  const status = document.getElementById("status");
+  const fallback = document.getElementById("fallback");
+  let prompted = false;
+
+  function showFallback(message) {
+    status.textContent = message;
+    fallback.hidden = false;
+  }
+
+  // No prompt or app took focus in time: offer the download.
+  const timer = setTimeout(() => showFallback("Nothing happened? Download it instead:"), 3000);
+
+  // A prompt (or Prism itself) took focus, so wait for the user.
+  window.addEventListener("blur", () => {
+    prompted = true;
+    clearTimeout(timer);
+    status.textContent = "Waiting for you to finish...";
+  });
+
+  // The user is back on the page.
+  window.addEventListener("focus", () => {
+    if (!prompted) return;
+    showFallback("Didn't install? Download it instead:");
+  });
+
+  // Open Prism as soon as the page loads.
+  window.addEventListener("load", () => {
+    window.location.href = "prismlauncher://import?url=https%3A%2F%2Fcdn.modrinth.com%2Fdata%2Ft1tOiUHZ%2Fversions%2FTHrGgfqd%2FCreate%252B%25206.0.0%2520Beta%25202.mrpack";
+  });
+</script>
+</body>
+</html>
