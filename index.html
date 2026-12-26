@@ -1,113 +1,169 @@
 <!DOCTYPE html>
 <html lang="en">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install Create+ 6.0.0 Beta 2</title>
-<style>
-  body {
-    font-family: sans-serif;
-    text-align: center;
-    padding: 3em 1em;
-    background: #1e1f22;
-    color: #eee;
-  }
 
-  ol {
-    max-width: 640px;
-    margin: auto;
-    text-align: left;
-  }
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install Create+ 6.0.0 Beta 2</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 0 1em 3em;
+      background: #1e1f22;
+      color: #eee;
+    }
 
-  li {
-    margin-bottom: 1.5em;
-  }
+    /* The top margin leaves room for the browser prompt. */
+    hr {
+      margin-top: 200px;
+      border: 0;
+      border-top: 1px solid #555;
+    }
 
-  img {
-    display: block;
-    max-width: 100%;
-    margin-top: .6em;
-    border-radius: 8px;
-  }
+    .switch {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 4px;
+      border-radius: 999px;
+      background: #34363c;
+    }
 
-  button,
-  .download {
-    display: inline-block;
-    padding: 1em 2em;
-    border: 0;
-    border-radius: 10px;
-    background: #ff9800;
-    color: #111;
-    font-size: 1.15rem;
-    font-weight: bold;
-    cursor: pointer;
-    text-decoration: none;
-    box-shadow: 0 0 18px rgba(255, 152, 0, .6);
-  }
+    .switch::before {
+      content: "";
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      width: calc(50% - 4px);
+      border-radius: 999px;
+      background: #ff9800;
+      transition: transform .25s;
+    }
 
-  button:hover,
-  .download:hover {
-    background: #ffb74d;
-  }
+    .switch.manual::before {
+      transform: translateX(100%);
+    }
 
-  button:focus-visible,
-  .download:focus-visible {
-    outline: 3px solid #fff;
-  }
-</style>
+    .switch button {
+      position: relative;
+      padding: .8em 1.5em;
+      border: 0;
+      border-radius: 999px;
+      background: none;
+      color: #eee;
+      font-size: 1.05rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
 
-<body style="visibility:hidden">
+    .switch button[aria-pressed="true"] {
+      color: #111;
+    }
+
+    ol {
+      max-width: 640px;
+      margin: 2em auto;
+      text-align: left;
+    }
+
+    li {
+      margin-bottom: 1.5em;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      margin-top: .6em;
+      border-radius: 8px;
+    }
+
+    .download {
+      display: inline-block;
+      padding: 1em 2em;
+      border-radius: 10px;
+      background: #ff9800;
+      color: #111;
+      font-size: 1.15rem;
+      font-weight: bold;
+      text-decoration: none;
+      box-shadow: 0 0 18px rgba(255, 152, 0, .6);
+    }
+
+    .download:hover {
+      background: #ffb74d;
+    }
+
+    button:focus-visible,
+    .download:focus-visible {
+      outline: 3px solid #fff;
+    }
+  </style>
+</head>
+
+<body>
+  <hr>
   <h1>Create+ 6.0.0 Beta 2</h1>
-  <section id="prompt" hidden>
-    <h2>Finish in Prism</h2>
-    <p><button onclick="show('manual')">Didn't work? Click here</button></p>
+  <div class="switch">
+    <button data-show="prompt" aria-pressed="true">Finish in Prism</button>
+    <button data-show="manual" aria-pressed="false">Manual</button>
+  </div>
+  <section id="prompt">
     <ol>
-      <li>If your browser asks, allow it to open Prism Launcher.</li>
-      <li>Leave everything as it is and click <b>OK</b>.<img src="screenshots/finish-in-Prism/prompt-2.png" alt=""></li>
-      <li>Click <b>Yes</b> to download the modpack.<img src="screenshots/finish-in-Prism/prompt-1.png" alt=""></li>
+      <li>If your browser asks, allow it to open Prism Launcher.
+        <img src="screenshots/finish-in-Prism/prompt-0.png" alt="">
+      </li>
+      <li>Click <b>Yes</b> to download the modpack.
+        <img src="screenshots/finish-in-Prism/prompt-1.png" alt="">
+      </li>
+      <li>Leave everything as it is and click <b>OK</b>.
+        <img src="screenshots/finish-in-Prism/prompt-2.png" alt="">
+      </li>
       <li>Tick <b>I trust this modpack</b>, then click <b>OK</b>. Only do this if the one file listed is
         <b>iris-neoforge-1.8.14-beta.1+mc1.21.1.jar</b>. If you see anything else, click <b>Cancel</b> and ask in
-        Discord.<img src="screenshots/finish-in-Prism/prompt-3.png" alt="">
+        Discord.
+        <img src="screenshots/finish-in-Prism/prompt-3.png" alt="">
       </li>
       <li>Wait for the download to finish, then double-click <b>Create+ 6.0.0 Beta 2</b> to play.</li>
     </ol>
   </section>
   <section id="manual" hidden>
-    <h2>Install manually</h2>
     <ol>
       <li><a class="download"
-          href="https://cdn.modrinth.com/data/t1tOiUHZ/versions/THrGgfqd/Create%2B%206.0.0%20Beta%202.mrpack">&#11015;
+          href="https://cdn.modrinth.com/data/t1tOiUHZ/versions/THrGgfqd/Create%2B%206.0.0%20Beta%202.mrpack">
           Download the modpack</a></li>
-      <li>Open Prism Launcher and click <b>Add Instance</b>.<img src="screenshots/manual/manual-2.png" alt=""></li>
+      <li>Open Prism Launcher and click <b>Add Instance</b>.
+        <img src="screenshots/manual/manual-2.png" alt="">
+      </li>
       <li><b>1.</b> Choose <b>Import</b>. <b>2.</b> Click <b>Browse</b> and pick the downloaded file. <b>3.</b> Click
-        <b>OK</b>.<img src="screenshots/manual/manual-3.png" alt="">
+        <b>OK</b>.
+        <img src="screenshots/manual/manual-3.png" alt="">
       </li>
       <li>Tick <b>I trust this modpack</b>, then click <b>OK</b>. Only do this if the one file listed is
         <b>iris-neoforge-1.8.14-beta.1+mc1.21.1.jar</b>. If you see anything else, click <b>Cancel</b> and ask in
-        Discord.<img src="screenshots/manual/manual-4.png" alt="">
+        Discord.
+        <img src="screenshots/manual/manual-4.png" alt="">
       </li>
       <li>Wait for the download to finish, then double-click <b>Create+ 6.0.0 Beta 2</b> to play.</li>
     </ol>
-    <p><button onclick="show('prompt')">Prism did open</button></p>
   </section>
   <script>
-    // Reveal the page with one tutorial.
-    function show(id) {
-      for (const name of ["prompt", "manual"]) {
-        document.getElementById(name).hidden = name !== id;
+    const toggle = document.querySelector(".switch");
+    const buttons = toggle.querySelectorAll("button");
+
+    // Slide the switch and show the matching steps.
+    toggle.addEventListener("click", (event) => {
+      const clicked = event.target.closest("button");
+      if (!clicked) return;
+
+      toggle.classList.toggle("manual", clicked.dataset.show === "manual");
+      for (const button of buttons) {
+        button.setAttribute("aria-pressed", button === clicked);
+        document.getElementById(button.dataset.show).hidden = button !== clicked;
       }
-      document.body.style.visibility = "visible";
-    }
-
-    // No prompt or app took focus in time: show the manual tutorial.
-    const timer = setTimeout(() => show("manual"), 3000);
-
-    // A prompt (or Prism itself) took focus: keep the page blank
-    // until the user is back, then show the Prism tutorial.
-    window.addEventListener("blur", () => {
-      clearTimeout(timer);
-      document.body.style.visibility = "hidden";
-      window.addEventListener("focus", () => show("prompt"), { once: true });
-    }, { once: true });
+    });
 
     // Open Prism as soon as the page loads.
     window.addEventListener("load", () => {
